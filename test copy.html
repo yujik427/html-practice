@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addness - PLAY YOUR LIFE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* ヘッダー */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #27ae60;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      padding: 120px 2rem 80px;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-content .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      opacity: 0.8;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #27ae60;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #f8f9fa;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ニュースセクション */
+    .news {
+      padding: 80px 2rem;
+      background: #f8f9fa;
+      text-align: center;
+    }
+
+    .news h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #2c3e50;
+    }
+
+    .news-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .news-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .news-card h3 {
+      color: #27ae60;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .news-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* サービスセクション */
+    .services {
+      padding: 80px 2rem;
+      background: white;
+    }
+
+    .services h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #2c3e50;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 2rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      background: #27ae60;
+      color: white;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .service-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .service-card:hover p {
+      color: white;
+    }
+
+    /* お問い合わせセクション */
+    .contact {
+      padding: 80px 2rem;
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact p {
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      background: #34495e;
+      color: white;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #bdc3c7;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* フッター */
+    footer {
+      background: #1a252f;
+      color: white;
+      padding: 40px 2rem 20px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-section h4 {
+      margin-bottom: 1rem;
+      color: #27ae60;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-section ul li a {
+      color: #bdc3c7;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section ul li a:hover {
+      color: #27ae60;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #34495e;
+      color: #95a5a6;
+    }
+
+    /* レスポンシブデザイン */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header>
+    <nav>
+      <div class="logo">Addness</div>
+      <ul class="nav-links">
+        <li><a href="#top">Top</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#services">Service</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#join">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <h1>PLAY YOUR LIFE</h1>
+      <p>価値提供をゲームしよう。</p>
+      <div class="subtitle">
+        2025.12.25 行動支援OS「Addness」を正式リリース。<br>
+        法人向けAIプラットフォームを基盤に、個人でも利用可能なサービスへ
+      </div>
+      <p>誰もが価値提供を通じて自分にとって最高な人生を必ず描ける。</p>
+      <p>今、この瞬間を最高に生きよう。</p>
+      <a href="#about" class="btn-primary">View About Us</a>
+    </div>
+  </section>
+
+  <!-- ニュースセクション -->
+  <section class="news" id="news">
+    <h2>News</h2>
+    <p>お知らせ</p>
+    <div class="news-grid">
+      <div class="news-card">
+        <h3>行動支援OS「Addness」を正式リリース</h3>
+        <p>法人向けAIプラットフォームを基盤に、個人でも利用可能なサービスへリリース当日にユーザー数1,000人を突破</p>
+      </div>
+      <div class="news-card">
+        <h3>フジテレビ「ビジネスswitch」に出演</h3>
+        <p>代表の三上が出演し、スキルプラスやVisionToDoについて取り上げていただきました。</p>
+      </div>
+      <div class="news-card">
+        <h3>東京大学にて登壇</h3>
+        <p>「哲学が紡ぐAI時代の幸福論」について熱弁。駒場祭内、東大生コミュニティ「AIdo」主催企画</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- サービスセクション -->
+  <section class="services" id="services">
+    <h2>Our Service</h2>
+    <p>次世代型DX教育事業</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Success-Learning.AI</h3>
+        <p>独自開発AIとアクションマップによる、次世代型学習支援システム。</p>
+      </div>
+      <div class="service-card">
+        <h3>研修一括つくるくん</h3>
+        <p>目標入力だけで研修内容を自動設計、法人向けのカリキュラム作成支援システム。</p>
+      </div>
+      <div class="service-card">
+        <h3>VisionTodo</h3>
+        <p>視覚的にチームの動きが分かる、独自開発の目標・タスク管理システム。</p>
+      </div>
+      <div class="service-card">
+        <h3>スキルプラス</h3>
+        <p>多様なコースで学び、自分らしい働き方を実現する実践型スキル習得プログラム。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us セクション -->
+  <section class="news" id="about" style="background: white;">
+    <h2>About Us</h2>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">
+        生成AIイノベーションのグローバルリーダー、アドネス株式会社は、<br>
+        独自のAI技術「サクセスラーニング®」を活用した次世代型教育事業を展開しています。<br>
+        法人向けプラットフォームから個人向けサービスまで、幅広いソリューションを提供しています。
+      </p>
+    </div>
+  </section>
+
+  <!-- Join Us セクション -->
+  <section class="services" id="join" style="background: #f8f9fa;">
+    <h2>Join Us</h2>
+    <p>アドネスとはたらく</p>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">
+        私たちは共に未来を切り拓く仲間を求めています。<br>
+        アドネスには、互いに刺激し合い、高め合いながら成長できる環境があります。
+      </p>
+    </div>
+  </section>
+
+  <!-- お問い合わせセクション -->
+  <section class="contact" id="contact">
+    <h2>Get in Touch</h2>
+    <p>お問い合わせ</p>
+    <p>教育や研修のDXなど、事業やサービスについてお気軽にお問い合わせください。</p>
+
+    <div class="contact-form">
+      <form>
+        <div class="form-group">
+          <label for="name">お名前</label>
+          <input type="text" id="name" name="name" placeholder="お名前を入力してください" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">メールアドレス</label>
+          <input type="email" id="email" name="email" placeholder="メールアドレスを入力してください" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">お問い合わせ内容</label>
+          <textarea id="message" name="message" placeholder="お問い合わせ内容を入力してください" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="background: #27ae60; color: white; width: 100%;">送信</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="#">企業理念</a></li>
+          <li><a href="#">会社情報</a></li>
+          <li><a href="#">会社拠点</a></li>
+          <li><a href="#">沿革</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#">Success Learning.AI</a></li>
+          <li><a href="#">スキルプラス</a></li>
+          <li><a href="#">研修一括つくるくん</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>News</h4>
+        <ul>
+          <li><a href="#">お知らせ</a></li>
+          <li><a href="#">メディア掲載</a></li>
+          <li><a href="#">イベント</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Join Us</h4>
+        <ul>
+          <li><a href="#">代表挨拶</a></li>
+          <li><a href="#">働くメンバー</a></li>
+          <li><a href="#">数字でみるアドネス</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 AddNeSS. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
